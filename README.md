@@ -21,13 +21,9 @@ reachable only from the test assembly.
 
 ## Installation
 
-### From the SkyCD NuGet feed
-
-Packages publish to the SkyCD GitHub Packages feed, which needs a token with the `read:packages` scope even for public
-packages. Package source mapping in `NuGet.Config` keeps that token pointed only at `nuget.pkg.github.com`.
+### From NuGet.org
 
 ```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
 dotnet add package SkyCD.IO.OpticalDrives --version 1.0.0
 ```
 
@@ -90,11 +86,10 @@ dotnet format --verify-no-changes --no-restore --verbosity minimal
 dotnet test SkyCD.IO.OpticalDrives.slnx -c Release --no-restore
 dotnet pack src/SkyCD.IO.OpticalDrives -c Release --no-restore -o artifacts
 test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.IO.OpticalDrives -getProperty:PackageVersion)"
-dotnet nuget push artifacts/*.nupkg --source https://nuget.pkg.github.com/SkyCD/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
 ```
 
-The last two commands run only on a `v*` tag: the tag check on Linux, then the publish job pushing to the SkyCD feed
-with `GITHUB_TOKEN`. The `package` job runs on `ubuntu-latest`, `windows-latest`, and `macos-latest`, and
+The tag check runs on Linux for `v*` tags. The publish job uses NuGet.org Trusted Publishing after the
+package checks pass on `ubuntu-latest`, `windows-latest`, and `macos-15` (ARM64).
 `actions/setup-dotnet@v6` installs the .NET SDK version it pins; the repository has no `global.json`. Tests use xUnit
 2.9.3 with `Microsoft.NET.Test.Sdk` 18.0.1: seven test methods, fourteen cases.
 
