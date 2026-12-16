@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageIcon>package-icon.png</PackageIcon>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>SkyCD contributors</Authors>
     <Description>Cross-platform optical drive discovery and ejection.</Description>
+    <PackageTags>optical;optical-drives;cd;dvd;disc;eject</PackageTags>
     <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/SkyCD/SkyCD.IO.OpticalDrives</RepositoryUrl>
