@@ -117,4 +117,4 @@ build sets no warnings-as-errors, and this workflow has no license, SBOM, or dep
 - New NuGet dependencies must pass the SkyCD license gate, which rejects GPL/LGPL/AGPL, SSPL-1.0, and CC-BY-NC:
   <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
-The library is licensed under the BSD-2-Clause license in `LICENSE`, which the package also carries, and it bundles no third-party code, artwork or native library.
+The package bundles no third-party code, artwork or native library.
