@@ -24,7 +24,7 @@ reachable only from the test assembly.
 ### From NuGet.org
 
 ```powershell
-dotnet add package SkyCD.IO.OpticalDrives --version 1.0.0
+dotnet add package SkyCD.IO.OpticalDrives --version 1.0.1
 ```
 
 ### From source
