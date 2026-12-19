@@ -67,7 +67,7 @@ if (OpticalDrives.IsSupported && OpticalDrives.TryEject(@"E:\"))
     Console.WriteLine("Eject requested.");
 ```
 
-- Addresses must match the running operating system: `/dev/srN` on Linux, `/dev/rdiskN` or `/dev/diskN` on macOS, `E:` on Windows, optionally with a trailing `\` or `/`.
+- Addresses must match the running operating system: `/dev/srN` on Linux, `/dev/rdiskN` or `/dev/diskN` on macOS, `E:` on Windows, optionally with a trailing backslash or slash.
 - The four `bool` members answer instead of throwing: null, blank, malformed and unsupported-platform addresses return `false`, and `IOException`, `UnauthorizedAccessException`, `DllNotFoundException` and `EntryPointNotFoundException` are caught internally.
 - `TryEject` answers only whether the system accepted the request, so a busy drive keeps its disc.
 - `GetDevicePaths()` enumerates on Linux and macOS and returns empty on Windows. On Linux it skips drives whose media is already mounted, so the result supplements a mount enumeration.
