@@ -112,7 +112,5 @@ build sets no warnings-as-errors, and this workflow has no license, SBOM, or dep
   `## Testing & Quality` that you ran.
 - Before committing, run `dotnet format --verify-no-changes --no-restore --verbosity minimal` on
   `SkyCD.IO.OpticalDrives.slnx`.
-- New NuGet dependencies must pass the SkyCD license gate, which rejects GPL/LGPL/AGPL, SSPL-1.0, and CC-BY-NC:
-  <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
 The package bundles no third-party code, artwork or native library.
