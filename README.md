@@ -98,7 +98,7 @@ temporary directory tree of fake `sr0`, `sr1`, `sr2`, `sda`, and `sr` entries wi
 delegate, so no drive is opened and no tray moves; those tests reach the internal probes through the
 `InternalsVisibleTo` grant. `Directory.Build.props` sets the single `TargetFramework`, `Nullable` and
 `RestorePackagesWithLockFile`, and both projects commit a `packages.lock.json` for the `--locked-mode` restore. The
-build sets no warnings-as-errors, and this workflow has no license, SBOM, or dependency-audit gate.
+build sets no warnings-as-errors, and this workflow has no SBOM or dependency-audit gate.
 
 ## Contributing
 
