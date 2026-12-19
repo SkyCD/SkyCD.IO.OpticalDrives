@@ -98,7 +98,7 @@ temporary directory tree of fake `sr0`, `sr1`, `sr2`, `sda`, and `sr` entries wi
 delegate, so no drive is opened and no tray moves; those tests reach the internal probes through the
 `InternalsVisibleTo` grant. `Directory.Build.props` sets the single `TargetFramework`, `Nullable` and
 `RestorePackagesWithLockFile`, and both projects commit a `packages.lock.json` for the `--locked-mode` restore. The
-build sets no warnings-as-errors, and this workflow has no license, SBOM, or dependency-audit gate.
+build sets no warnings-as-errors, and this workflow has no SBOM or dependency-audit gate.
 
 ## Contributing
 
@@ -112,7 +112,5 @@ build sets no warnings-as-errors, and this workflow has no license, SBOM, or dep
   `## Testing & Quality` that you ran.
 - Before committing, run `dotnet format --verify-no-changes --no-restore --verbosity minimal` on
   `SkyCD.IO.OpticalDrives.slnx`.
-- New NuGet dependencies must pass the SkyCD license gate, which rejects GPL/LGPL/AGPL, SSPL-1.0, and CC-BY-NC:
-  <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
 The package bundles no third-party code, artwork or native library.
