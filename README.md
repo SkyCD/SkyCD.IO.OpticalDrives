@@ -51,30 +51,28 @@ foreach (var device in OpticalDrives.GetDevicePaths())
     Console.WriteLine(device);
 ```
 
+Validate the address, confirm a disc is present, then ask the tray to open:
+
 ```csharp
-// Validate the address, confirm a disc is present, then ask the tray to open.
 if (OpticalDrives.IsDeviceAddress("/dev/sr0") && OpticalDrives.HasMedia("/dev/sr0"))
 {
     bool accepted = OpticalDrives.TryEject("/dev/sr0");
 }
 ```
 
+On Windows the address is a drive letter, so check platform support first:
+
 ```csharp
-// On Windows the address is a drive letter, so guard on platform support first.
 if (OpticalDrives.IsSupported && OpticalDrives.TryEject(@"E:\"))
     Console.WriteLine("Eject requested.");
 ```
 
-Addresses must match the running operating system: `/dev/srN` on Linux, `/dev/rdiskN` or `/dev/diskN` on macOS, `E:`
-on Windows, optionally with a trailing `\` or `/`. The four `bool` members answer instead of throwing: null, blank,
-malformed, and unsupported-platform addresses return `false`, and `IOException`, `UnauthorizedAccessException`,
-`DllNotFoundException`, and `EntryPointNotFoundException` are caught internally. `TryEject` answers only whether the
-system accepted the request, since Windows stops at the volume lock and Unix returns false on a non-zero `ioctl`, so
-a busy drive keeps its disc. `GetDevicePaths()` enumerates on Linux and macOS and answers empty on Windows, where a
-drive letter is the address; on Linux it skips drives whose media is already mounted, so the result supplements a
-mount enumeration. Ejection and the Linux media check open the node read-only and non-blocking, so an idle or absent
-drive cannot stall a caller, while macOS reads media presence from the IOKit listing. The class holds no state;
-every call re-probes the system.
+- Addresses must match the running operating system: `/dev/srN` on Linux, `/dev/rdiskN` or `/dev/diskN` on macOS, `E:` on Windows, optionally with a trailing `\` or `/`.
+- The four `bool` members answer instead of throwing: null, blank, malformed and unsupported-platform addresses return `false`, and `IOException`, `UnauthorizedAccessException`, `DllNotFoundException` and `EntryPointNotFoundException` are caught internally.
+- `TryEject` answers only whether the system accepted the request, so a busy drive keeps its disc.
+- `GetDevicePaths()` enumerates on Linux and macOS and returns empty on Windows. On Linux it skips drives whose media is already mounted, so the result supplements a mount enumeration.
+- Ejection and the Linux media check open the node read-only and non-blocking, so an idle or absent drive cannot stall a caller; macOS reads media presence from the IOKit listing.
+- The class holds no state; every call re-probes the system.
 
 ## Testing & Quality
 
