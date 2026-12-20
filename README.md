@@ -13,9 +13,9 @@ left closed rather than forced, and a system it does not cover is reported as un
 ## Why this library?
 
 The library declares no package dependency, so nothing is installed alongside it: the system calls are plain P/Invoke
-into `libc`, IOKit and CoreFoundation, and `kernel32.dll`. One type, `OpticalDrives`, answers for all three systems and
-chooses the platform at run time through `OperatingSystem.IsWindows()`, `IsLinux()`, and `IsMacOS()` in
-`src/SkyCD.IO.OpticalDrives/OpticalDrives.cs`, with `IsSupported` reporting whether the current system is covered. No
+into libc, IOKit and CoreFoundation, and kernel32.dll. One type, OpticalDrives, answers for all three systems and
+chooses the platform at run time through OperatingSystem.IsWindows(), IsLinux(), and IsMacOS() in
+src/SkyCD.IO.OpticalDrives/OpticalDrives.cs, with IsSupported reporting whether the current system is covered. No
 host application, plugin SDK or UI framework sits in the graph, and the per-OS probes and ejectors are internal and
 reachable only from the test assembly.
 
@@ -41,7 +41,7 @@ dotnet nuget add source "$PWD/artifacts" --name local-opticaldrives
 
 ## Usage
 
-Everything goes through the static `OpticalDrives` class in the `SkyCD.IO.OpticalDrives` namespace.
+Everything goes through the static OpticalDrives class in the SkyCD.IO.OpticalDrives namespace.
 
 ```csharp
 using SkyCD.IO.OpticalDrives;
@@ -67,16 +67,16 @@ if (OpticalDrives.IsSupported && OpticalDrives.TryEject(@"E:\"))
     Console.WriteLine("Eject requested.");
 ```
 
-- Addresses must match the running operating system: `/dev/srN` on Linux, `/dev/rdiskN` or `/dev/diskN` on macOS, `E:` on Windows, optionally with a trailing backslash or slash.
-- The four `bool` members answer instead of throwing: null, blank, malformed and unsupported-platform addresses return `false`, and `IOException`, `UnauthorizedAccessException`, `DllNotFoundException` and `EntryPointNotFoundException` are caught internally.
-- `TryEject` answers only whether the system accepted the request, so a busy drive keeps its disc.
-- `GetDevicePaths()` enumerates on Linux and macOS and returns empty on Windows. On Linux it skips drives whose media is already mounted, so the result supplements a mount enumeration.
+- Addresses must match the running operating system: /dev/srN on Linux, /dev/rdiskN or /dev/diskN on macOS, E: on Windows, optionally with a trailing backslash or slash.
+- The four bool members answer instead of throwing: null, blank, malformed and unsupported-platform addresses return false, and IOException, UnauthorizedAccessException, DllNotFoundException and EntryPointNotFoundException are caught internally.
+- TryEject answers only whether the system accepted the request, so a busy drive keeps its disc.
+- GetDevicePaths() enumerates on Linux and macOS and returns empty on Windows. On Linux it skips drives whose media is already mounted, so the result supplements a mount enumeration.
 - Ejection and the Linux media check open the node read-only and non-blocking, so an idle or absent drive cannot stall a caller; macOS reads media presence from the IOKit listing.
 - The class holds no state; every call re-probes the system.
 
 ## Testing & Quality
 
-The workflow `Optical drives package` runs these steps in order:
+The workflow Optical drives package runs these steps in order:
 
 ```sh
 dotnet restore SkyCD.IO.OpticalDrives.slnx --locked-mode
@@ -86,18 +86,18 @@ dotnet pack src/SkyCD.IO.OpticalDrives -c Release --no-restore -o artifacts
 test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/SkyCD.IO.OpticalDrives -getProperty:PackageVersion)"
 ```
 
-The tag check runs on Linux for `v*` tags. The publish job uses NuGet.org Trusted Publishing after the
-package checks pass on `ubuntu-latest`, `windows-latest`, and `macos-15` (ARM64).
-`actions/setup-dotnet@v6` installs the .NET SDK version it pins; the repository has no `global.json`. Tests use xUnit
-2.9.3 with `Microsoft.NET.Test.Sdk` 18.0.1: seven test methods, fourteen cases.
+The tag check runs on Linux for v\* tags. The publish job uses NuGet.org Trusted Publishing after the
+package checks pass on ubuntu-latest, windows-latest, and macos-15 (ARM64).
+actions/setup-dotnet@v6 installs the .NET SDK version it pins; the repository has no global.json. Tests use xUnit
+2.9.3 with Microsoft.NET.Test.Sdk 18.0.1: seven test methods, fourteen cases.
 
-Hardware is not touched. Ejection is tested through `WindowsOpticalEjector.EjectLockedVolume`, which takes the
-`DeviceIoControl` call as a delegate and is asserted to send `FSCTL_LOCK_VOLUME`, `FSCTL_DISMOUNT_VOLUME`, and
-`IOCTL_STORAGE_EJECT_MEDIA` in that order and to stop at the first failure. Linux discovery is tested against a
-temporary directory tree of fake `sr0`, `sr1`, `sr2`, `sda`, and `sr` entries with the media check supplied as a
+Hardware is not touched. Ejection is tested through WindowsOpticalEjector.EjectLockedVolume, which takes the
+DeviceIoControl call as a delegate and is asserted to send FSCTL\_LOCK\_VOLUME, FSCTL\_DISMOUNT\_VOLUME, and
+IOCTL\_STORAGE\_EJECT\_MEDIA in that order and to stop at the first failure. Linux discovery is tested against a
+temporary directory tree of fake sr0, sr1, sr2, sda, and sr entries with the media check supplied as a
 delegate, so no drive is opened and no tray moves; those tests reach the internal probes through the
-`InternalsVisibleTo` grant. `Directory.Build.props` sets the single `TargetFramework`, `Nullable` and
-`RestorePackagesWithLockFile`, and both projects commit a `packages.lock.json` for the `--locked-mode` restore. The
+InternalsVisibleTo grant. Directory.Build.props sets the single TargetFramework, Nullable and
+RestorePackagesWithLockFile, and both projects commit a packages.lock.json for the --locked-mode restore. The
 build sets no warnings-as-errors, and this workflow has no SBOM or dependency-audit gate.
 
 ## Contributing
@@ -105,12 +105,12 @@ build sets no warnings-as-errors, and this workflow has no SBOM or dependency-au
 - Report a bug at <https://github.com/SkyCD/SkyCD.IO.OpticalDrives/issues/new> with the package version, the operating
   system, and a minimal repro. For symptoms inside SkyCD, use the host repository
   <https://github.com/SkyCD/SkyCD> instead.
-- Open an issue first if none covers the change, then branch from `main` as `<issue>-<short-slug>`, one issue per
+- Open an issue first if none covers the change, then branch from main as \<issue\>-\<short-slug\>, one issue per
   branch.
-- Commit messages begin with the issue number, for example `[31] Accept /dev/sr10 as a drive address`.
-- Pull requests target `main`, open with `Fixes #<issue-number>: <issue title>`, and list the local commands from
-  `## Testing & Quality` that you ran.
-- Before committing, run `dotnet format --verify-no-changes --no-restore --verbosity minimal` on
-  `SkyCD.IO.OpticalDrives.slnx`.
+- Commit messages begin with the issue number, for example \[31\] Accept /dev/sr10 as a drive address.
+- Pull requests target main, open with Fixes \#\<issue-number\>: \<issue title\>, and list the local commands from
+  \#\# Testing \& Quality that you ran.
+- Before committing, run dotnet format --verify-no-changes --no-restore --verbosity minimal on
+  SkyCD.IO.OpticalDrives.slnx.
 
 The package bundles no third-party code, artwork or native library.
