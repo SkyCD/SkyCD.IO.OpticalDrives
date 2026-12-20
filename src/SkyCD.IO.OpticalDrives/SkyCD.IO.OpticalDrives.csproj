@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <PackageIcon>package-icon.png</PackageIcon>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Authors>SkyCD contributors</Authors>
     <Description>Cross-platform optical drive discovery and ejection.</Description>
     <PackageTags>optical;optical-drives;cd;dvd;disc;eject</PackageTags>
